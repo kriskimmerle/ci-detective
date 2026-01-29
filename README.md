@@ -23,16 +23,96 @@ But CI logs are cryptic, scattered across builds, and nobody connects the dots.
 
 ## Status
 
-🚧 **Work in Progress** - Foundation being laid
+✅ **MVP Complete** - Basic analysis working
 
-## Planned Features
+## Installation
 
-- [ ] GitHub Actions log fetching
+```bash
+# Requires gh CLI
+brew install gh  # or see https://cli.github.com
+
+# Run directly
+chmod +x ci_detective.py
+./ci_detective.py --help
+```
+
+## Usage
+
+### Analyze failures in current repo
+
+```bash
+ci-detective
+```
+
+### Analyze specific repo
+
+```bash
+ci-detective --repo owner/repo-name
+```
+
+### Limit analysis to recent N failures
+
+```bash
+ci-detective --limit 100
+```
+
+## Example Output
+
+```
+🔍 Analyzing last 50 failed CI runs...
+
+Found 50 failed runs
+
+============================================================
+📊 ANALYSIS RESULTS
+============================================================
+
+🔴 Top Failure Patterns:
+  • Timeout: 12 occurrences
+  • Dependency Error: 8 occurrences
+  • Assertion Error: 6 occurrences
+  • Connection Error: 4 occurrences
+  • Flaky Test: 3 occurrences
+
+⚙️  Most Failing Workflows:
+  • CI: 25 failures
+  • Build and Test: 15 failures
+  • Deploy: 6 failures
+  • Lint: 4 failures
+
+🌿 Most Failing Branches:
+  • main: 18 failures
+  • develop: 12 failures
+  • feature/api-refactor: 8 failures
+
+============================================================
+
+💡 Analyzed 10 run logs out of 50 failed runs
+```
+
+## Detected Patterns
+
+The tool detects these common failure types:
+
+- **Flaky Test** - Tests that fail intermittently
+- **Timeout** - Operations that exceed time limits
+- **Dependency Error** - Package download/resolution failures
+- **Out of Memory** - Memory exhaustion issues
+- **Permission Denied** - Access control problems
+- **Connection Error** - Network connectivity issues
+- **Assertion Error** - Test assertion failures
+- **Compilation Error** - Build/syntax errors
+
+## Features
+
+- [x] GitHub Actions log fetching via gh CLI
+- [x] Pattern detection (8 common failure types)
+- [x] Workflow failure analysis
+- [x] Branch failure analysis
 - [ ] GitLab CI support
-- [ ] Pattern detection (regex + ML)
+- [ ] ML-based pattern detection
 - [ ] Flaky test identification
-- [ ] Failure clustering
-- [ ] Historical trending
+- [ ] Historical trending (database)
 - [ ] Suggested fixes database
 - [ ] Slack/Discord notifications
 
